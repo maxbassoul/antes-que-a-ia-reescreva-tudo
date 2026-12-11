@@ -4,7 +4,16 @@ title: "Antes que a IA reescreva tudo: material complementar"
 authors:
   - family-names: "Carvalho"
     given-names: "Diego Marques de"
+    orcid: "https://orcid.org/0000-0002-5842-4653"
 repository-code: "https://github.com/maxbassoul/antes-que-a-ia-reescreva-tudo"
 license: MIT
 version: 0.1.0
 date-released: 2026-11-23
+preferred-citation:
+  type: book
+  title: "Antes que a IA Reescreva Tudo: Arquitetura, governança de código e contenção da deriva arquitetural em projetos assistidos por agentes"
+  authors:
+    - family-names: "Carvalho"
+      given-names: "Diego Marques de"
+      orcid: "https://orcid.org/0000-0002-5842-4653"
+  year: 2026

@@ -18,6 +18,8 @@ jobs:
       - run: ruff check .
       - run: mypy --strict src/contencao/cli.py src/contencao/catraca.py src/contencao/instrucoes.py
       - run: pytest
+      - name: Higiene do AGENTS.md deste repositório
+        run: contencao instrucoes AGENTS.md
 
   exemplo-loja:
     runs-on: ubuntu-latest
