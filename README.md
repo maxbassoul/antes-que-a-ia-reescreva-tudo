@@ -1,5 +1,11 @@
 # Antes que a IA Reescreva Tudo: material complementar
 
+[![verificacao](https://github.com/maxbassoul/antes-que-a-ia-reescreva-tudo/actions/workflows/verificacao.yml/badge.svg)](https://github.com/maxbassoul/antes-que-a-ia-reescreva-tudo/actions/workflows/verificacao.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/code-MIT-green?style=flat-square)](LICENSE)
+
+> **English summary:** companion repository of the book *Antes que a IA Reescreva Tudo* (2026). It ships `contencao`, a command line toolkit to contain architectural drift in repositories where AI agents write code, plus a worked example, checklists and decision flowcharts. Documentation is in Portuguese.
+
 Ferramentas, cartões, roteiros e diagramas do livro **Antes que a IA
 Reescreva Tudo**, de Diego Marques de Carvalho, para conter a deriva
 arquitetural em repositórios onde agentes de IA escrevem código.
@@ -64,6 +70,28 @@ PR e dois módulos). Esses números são decisões de time, não valores
 validados por pesquisa: comece com alertas que não bloqueiam e
 ajuste com os seus dados. Para mudar um limite, copie o script do
 capítulo e edite a constante no topo.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    U[Pessoa ou CI] --> C["contencao (cli.py)"]
+    C -->|executa sem alterar| L["scripts do livro<br/>src/contencao/livro/"]
+    C --> N["catraca e instrucoes"]
+    L --> R[Repositório analisado]
+    N --> R
+```
+
+As decisões estão registradas em [`docs/adr/`](docs/adr/).
+
+## Testes e qualidade
+
+```sh
+pip install -e ".[dev]"
+ruff check .
+mypy --strict src/contencao/cli.py src/contencao/catraca.py src/contencao/instrucoes.py
+pytest
+```
 
 ## Como contribuir
 
